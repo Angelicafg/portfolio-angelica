@@ -1,0 +1,367 @@
+/* =====================
+   VARIÁVEIS
+===================== */
+:root {
+  --primary-color: #3d64b8;
+  --secondary-color: #4e1c55;
+
+  --bg-dark: #050b1d;
+  --glass-bg: rgba(15, 23, 42, 0.75);
+  --border-glass: rgba(255, 255, 255, 0.15);
+
+  --text: #e5e7eb;
+  --muted: #b6c2d9;
+  --vidro: rgba(255, 255, 255, 0.35);
+}
+
+/* =====================
+   RESET
+===================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background-image: url("./img/image.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--text);
+}
+
+
+/* =====================
+   NAVBAR
+===================== */
+.navegacao {
+  position: fixed;
+  top: 0;
+  background: rgba(15, 23, 42, 0.8);
+  width: 100%;
+  padding: 1.5rem 0;
+  z-index: 100;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+}
+
+.menu-link {
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 500;
+  position: relative;
+  padding: 0.5rem 0;
+  transition: color 0.3s ease;
+}
+
+.menu-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: linear-gradient(90deg,
+      var(--primary-color),
+      var(--secondary-color));
+  transition: width 0.4s ease;
+}
+
+.menu-link:hover {
+  color: #fff;
+}
+
+.menu-link:hover::after {
+  width: 100%;
+}
+
+/* =====================
+   CABEÇALHO
+===================== */
+.cabeçalho {
+  min-height: 100vh;
+  padding-top: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.foto-de-perfil {
+  width: 250px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 30%;
+  border: 3px solid var(--vidro);
+  box-shadow: 0px 20px 43px 11px rgb(32, 92, 110);
+  margin-bottom: 1rem;
+  animation: flutuar 4s ease-in-out infinite;
+}
+
+.cabeçalho h1 {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.cabecalho-subi-titulo {
+  font-size: 1.3rem;
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+/* =====================
+   BOTÃO
+===================== */
+.btn {
+  display: inline-block;
+  border: none;
+  padding: 0.8rem 2.2rem;
+  border-radius: 999px;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 600;
+  background: linear-gradient(90deg,
+      var(--primary-color),
+      var(--secondary-color));
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+  transition: 0.3s ease;
+  cursor: pointer;
+}
+
+.btn:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 6px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* =====================
+   SOBRE
+===================== */
+.sobre {
+  padding: 6rem 2rem;
+}
+
+.sobre-titulo {
+  font-size: 3rem;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.about-me {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2rem;
+  border-radius: 16px;
+  background: var(--glass-bg);
+  border: 1px solid var(--border-glass);
+}
+.sobre-paragrafo{
+  text-align: center;
+  font-size: 1rem;
+}
+/* ===== SERVIÇOS ===== */
+/* =====================
+   SERVIÇOS (PADRÃO DO SITE)
+===================== */
+
+.servicos {
+  padding: 6rem 2rem;
+}
+
+.servicos-titulo {
+  font-size: 2.8rem;
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+/* Caixa de serviços — mesma lógica dos projetos */
+.servicos-box {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Card de serviço — igual aos projetos */
+.servico-card {
+  padding: 1.6rem;
+  border-radius: 16px;
+  background: var(--glass-bg);
+  border: 1px solid var(--border-glass);
+  text-align: center;
+  font-size: 1rem;
+  color: var(--text);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+/* Hover igual aos projetos */
+.servico-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+
+/* =====================
+   PROJETOS
+===================== */
+.projetos {
+  padding: 6rem 2rem;
+}
+
+.projetos-titulos {
+  font-size: 2.8rem;
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.project-caixa {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.project-descriçao {
+  padding: 1.6rem;
+  border-radius: 16px;
+  background: var(--glass-bg);
+  border: 1px solid var(--border-glass);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.project-descriçao:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.project-imagem {
+  height: 200px;
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  object-fit: cover;
+}
+
+.project-descriçao h3 {
+  margin-bottom: 0.5rem;
+}
+.caixa-texto-projetos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.paragraf-projetos {
+  font-size: 0.95rem;
+  color: var(--muted);
+  line-height: 1.25rem;
+}
+
+/* =====================
+   CONTATO
+===================== */
+.contatos {
+  padding: 6rem 2rem;
+}
+.contatos-titulo {
+  font-size: 2.8rem;
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.contactForm {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 2rem;
+  border-radius: 16px;
+  background: var(--glass-bg);
+  border: 1px solid var(--border-glass);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+
+
+.contactForm input,
+.contactForm textarea {
+  width: 100%;
+  padding: 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-glass);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  outline: none;
+}
+.contactForm input,
+.contactForm textarea::placeholder {
+  color: var(--muted);
+}
+.contactForm input:focus,
+.contactForm textarea:focus {
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 10px var(--primary-color);
+}
+
+.contactForm textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* =====================
+   FOOTER
+===================== */
+footer {
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* =====================
+   RESPONSIVO
+===================== */
+@media (max-width: 768px) {
+  .nav-links {
+    gap: 1.5rem;
+  }
+
+  .cabeçalho h1 {
+    font-size: 2.2rem;
+  }
+
+  .cabecalho-subi-titulo {
+    font-size: 1.1rem;
+  }
+}
+@media (max-width: 480px) {
+  .project-caixa {
+    grid-template-columns: 1fr;
+  }
+}
+@keyframes flutuar {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  
+}
